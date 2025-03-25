@@ -12,13 +12,15 @@ import {
   ListItemText,
   Paper,
   IconButton,
-  Checkbox
+  CheckCircleIcon
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
+import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 
 // Home page with a form to create a new task
 export default function Home() {
   const [input, setInput] = useState('');
+  const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
 
   type Todo = {
     id: number;
@@ -39,6 +41,7 @@ export default function Home() {
   useEffect(() => {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(todos));
   }, [todos]);
+
   // Add new task to the list if input is not empty
   const addTodo = () => {
     if (!input.trim()) return;
@@ -61,6 +64,12 @@ export default function Home() {
     setTodos(todos.filter(todo => todo.id !== id));
   };
 
+  const filteredTodos = todos.filter(todo => {
+    if (filter === 'active') return !todo.completed;
+    if (filter === 'completed') return todo.completed;
+    return true;
+  });
+
 
   return (
       <Container maxWidth="sm" sx={{ mt: 5 }}>
@@ -78,6 +87,27 @@ export default function Home() {
           />
           <Button variant="contained" onClick={addTodo}>Add</Button>
         </Stack>
+        <Stack direction="row" spacing={1} justifyContent="center" mb={2}>
+          <Button
+              variant={filter === 'all' ? 'contained' : 'outlined'}
+              onClick={() => setFilter('all')}
+          >
+            All
+          </Button>
+          <Button
+              variant={filter === 'active' ? 'contained' : 'outlined'}
+              onClick={() => setFilter('active')}
+          >
+            Active
+          </Button>
+          <Button
+              variant={filter === 'completed' ? 'contained' : 'outlined'}
+              onClick={() => setFilter('completed')}
+          >
+            Completed
+          </Button>
+        </Stack>
+
 
         {/* Display list of todos */}
         <Paper sx={{ mt: 3 }}>
@@ -91,10 +121,17 @@ export default function Home() {
                       </IconButton>
                     }
                 >
-                  <Checkbox
-                      checked={todo.completed}
-                      onClick={() => toggleTodo(todo.id)}
-                  />
+                  {todo.completed ? (
+                      <CheckCircleIcon
+                          onClick={() => toggleTodo(todo.id)}
+                          sx={{ color: 'green', cursor: 'pointer', mr: 1 }}
+                      />
+                  ) : (
+                      <RadioButtonUncheckedIcon
+                          onClick={() => toggleTodo(todo.id)}
+                          sx={{ color: 'grey.500', cursor: 'pointer', mr: 1 }}
+                      />
+                  )}
                   <ListItemText
                       primary={todo.text}
                       sx={{ textDecoration: todo.completed ? 'line-through' : 'none' }}
