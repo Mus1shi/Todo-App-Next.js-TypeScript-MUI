@@ -12,10 +12,10 @@ import {
   ListItemText,
   Paper,
   IconButton,
-  CheckCircleIcon
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 // Home page with a form to create a new task
 export default function Home() {
@@ -112,8 +112,7 @@ export default function Home() {
         {/* Display list of todos */}
         <Paper sx={{ mt: 3 }}>
           <List>
-            {todos.map((todo) => (
-                <ListItem
+            {filteredTodos.map((todo) => (                <ListItem
                     key={todo.id}
                     secondaryAction={
                       <IconButton edge="end" onClick={() => deleteTodo(todo.id)}>
