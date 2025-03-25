@@ -7,10 +7,7 @@ import {
   TextField,
   Button,
   Stack,
-  List,
-  ListItem,
-  ListItemText,
-  Paper,
+  Card,
   IconButton,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -116,35 +113,37 @@ export default function Home() {
 
 
         {/* Display list of todos */}
-        <Paper sx={{ mt: 3 }}>
-          <List>
-            {filteredTodos.map((todo) => (                <ListItem
-                    key={todo.id}
-                    secondaryAction={
-                      <IconButton edge="end" onClick={() => deleteTodo(todo.id)}>
-                        <DeleteIcon />
-                      </IconButton>
-                    }
-                >
-                  {todo.completed ? (
-                      <CheckCircleIcon
-                          onClick={() => toggleTodo(todo.id)}
-                          sx={{ color: 'green', cursor: 'pointer', mr: 1 }}
-                      />
-                  ) : (
-                      <RadioButtonUncheckedIcon
-                          onClick={() => toggleTodo(todo.id)}
-                          sx={{ color: 'grey.500', cursor: 'pointer', mr: 1 }}
-                      />
-                  )}
-                  <ListItemText
-                      primary={todo.text}
-                      sx={{ textDecoration: todo.completed ? 'line-through' : 'none' }}
-                  />
-                </ListItem>
-            ))}
-          </List>
-        </Paper>
+        <Stack spacing={2} mt={3}>
+          {filteredTodos.map((todo) => (
+              <Card key={todo.id} variant="outlined" sx={{ p: 2 }}>
+                <Stack direction="row" alignItems="center" justifyContent="space-between">
+                  <Stack direction="row" alignItems="center">
+                    {todo.completed ? (
+                        <CheckCircleIcon
+                            onClick={() => toggleTodo(todo.id)}
+                            sx={{ color: 'green', cursor: 'pointer', mr: 1 }}
+                        />
+                    ) : (
+                        <RadioButtonUncheckedIcon
+                            onClick={() => toggleTodo(todo.id)}
+                            sx={{ color: 'grey.500', cursor: 'pointer', mr: 1 }}
+                        />
+                    )}
+                    <Typography
+                        variant="body1"
+                        sx={{ textDecoration: todo.completed ? 'line-through' : 'none' }}
+                    >
+                      {todo.text}
+                    </Typography>
+                  </Stack>
+                  <IconButton onClick={() => deleteTodo(todo.id)}>
+                    <DeleteIcon />
+                  </IconButton>
+                </Stack>
+              </Card>
+          ))}
+        </Stack>
+
       </Container>
   );
 }
