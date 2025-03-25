@@ -84,7 +84,13 @@ export default function Home() {
               label="New Task"
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  addTodo();
+                }
+              }}
           />
+
           <Button variant="contained" onClick={addTodo}>Add</Button>
         </Stack>
         <Stack direction="row" spacing={1} justifyContent="center" mb={2}>
